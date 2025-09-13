@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Proyek Listrik - Rudi Hartono Base</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #003f5c, #955196, #ff6e54);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+        #simulation-container {
+            width: 100%;
+            height: 500px;
+            cursor: grab;
+        }
+        #simulation-container:active {
+            cursor: grabbing;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black gradient-text mb-2">Proyek Instalasi Listrik "Rudi Hartono Base"</h1>
+            <p class="text-lg md:text-xl text-gray-600">Sebuah Studi Kelayakan Teknis, Prosedural, dan Finansial</p>
+        </header>
+        
+        <section id="executive-summary" class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">I. Ringkasan Eksekutif</h2>
+            </div>
+            <div class="card">
+                <p class="text-gray-700 leading-relaxed mb-4">Laporan ini menyajikan analisis komprehensif terkait kelayakan teknis, prosedural, dan finansial dari proyek instalasi tiang listrik 3-fase di lahan **"Rudi Hartono Base"**. Proyek ini mencakup pembangunan jaringan sepanjang 350 meter, yang menghubungkan titik utama dari "Dawar Lake Garden" ke lokasi tujuan di Desa Pisak, Kabupaten Bengkayang, Kalimantan Barat.</p>
+                <p class="text-gray-700 leading-relaxed">Analisis menunjukkan bahwa meskipun proyek ini memiliki kelayakan tinggi, terdapat dua tantangan utama: **kondisi lahan basah yang rentan** dan **kebutuhan akan perizinan lahan yang formal**. Tanpa penanganan proaktif, risiko-risiko ini dapat menyebabkan kegagalan proyek, termasuk kerugian finansial total. Rencana Anggaran Biaya (RAB) telah disusun untuk mencakup biaya material, tenaga kerja, dan kontingensi, yang menunjukkan bahwa proyek dapat dilaksanakan dengan manajemen yang hati-hati.</p>
+            </div>
+        </section>
+
+        <section id="overview" class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Proyek dalam Angka</h2>
+                <p class="text-md text-gray-500 mt-1">Metrik utama yang mendefinisikan skala dan lingkup proyek instalasi.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="card flex flex-col justify-center">
+                    <p class="text-5xl font-extrabold" style="color: #003f5c;">350 M</p>
+                    <p class="text-lg font-semibold text-gray-700 mt-2">Panjang Jalur</p>
+                </div>
+                <div class="card flex flex-col justify-center">
+                    <p class="text-5xl font-extrabold" style="color: #58508d;">12 Unit</p>
+                    <p class="text-lg font-semibold text-gray-700 mt-2">Total Tiang yang Dibutuhkan</p>
+                </div>
+                <div class="card flex flex-col justify-center">
+                    <p class="text-5xl font-extrabold" style="color: #bc5090;">30 M</p>
+                    <p class="text-lg font-semibold text-gray-700 mt-2">Jarak Antar Tiang</p>
+                </div>
+                <div class="card flex flex-col justify-center">
+                    <p class="text-3xl font-extrabold" style="color: #ff6361;">Rp 1.850.000</p>
+                    <p class="text-lg font-semibold text-gray-700 mt-2">Harga per Unit Tiang</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="technical-analysis" class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">II. Analisis Teknis & Hasil Survei Lapangan</h2>
+            </div>
+            <div class="card p-4 flex flex-col items-center">
+                <p class="text-center text-gray-600 mb-6">Hasil survei awal yang dilakukan melalui citra satelit mengungkapkan bahwa jalur instalasi akan melintasi area yang didominasi oleh sawah dan perairan, mengindikasikan struktur tanah yang lembek dan tidak stabil. </p>
+                <div class="w-full">
+                    <h3 class="text-2xl font-bold mb-4" style="color: #dd5182;">Tantangan Utama</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 pl-4">
+                        <li>**Stabilitas Tiang:** Tanah lembek berisiko tinggi menyebabkan tiang listrik miring atau bahkan ambles seiring waktu, membahayakan integritas dan keamanan jaringan.</li>
+                        <li>**Mobilisasi Material:** Bobot tiang baja yang mencapai 84.4 kg memerlukan strategi mobilisasi yang efisien untuk menghindari kerusakan lahan dan memastikan pemasangan berjalan lancar.</li>
+                    </ul>
+                </div>
+                <div class="w-full mt-6">
+                    <h3 class="text-2xl font-bold mb-4" style="color: #444e86;">Solusi Teknis yang Direkomendasikan</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 pl-4">
+                        <li>**Metode Pondasi Khusus:** Pemasangan tiang tidak dapat dilakukan secara konvensional. Diperlukan penanaman yang diperkuat, seperti penggunaan **bantalan beton** atau **pengecoran** pada dasar tiang, untuk menyebarkan beban dan meningkatkan stabilitas.</li>
+                        <li>**Tenaga Ahli:** Proyek ini harus dilaksanakan oleh tenaga ahli yang berpengalaman dalam instalasi di lahan basah untuk menjamin standar keselamatan dan kualitas teknis.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="procedural-analysis" class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">III. Analisis Prosedural & Perizinan</h2>
+            </div>
+            <div class="card p-4 flex flex-col items-center">
+                <p class="text-center text-gray-600 mb-6">Selain aspek teknis, risiko non-teknis terkait perizinan lahan merupakan faktor yang sangat krusial. Jalur instalasi sepanjang 350 meter kemungkinan besar melintasi lahan milik pribadi.</p>
+                <div class="w-full">
+                    <h3 class="text-2xl font-bold mb-4" style="color: #dd5182;">Risiko Prosedural</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 pl-4">
+                        <li>**Sengketa Hukum:** Pemasangan tiang tanpa persetujuan resmi dari pemilik lahan dapat dianggap sebagai pelanggaran hukum. Ini berpotensi memicu sengketa, tuntutan ganti rugi, atau bahkan tuntutan pembongkaran paksa.</li>
+                        <li>**Pembengkakan Biaya:** Sengketa hukum atau pembongkaran paksa akan menyebabkan pembengkakan biaya yang signifikan dan keterlambatan proyek.</li>
+                    </ul>
+                </div>
+                <div class="w-full mt-6">
+                    <h3 class="text-2xl font-bold mb-4" style="color: #444e86;">Langkah Mitigasi & Solusi</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 pl-4">
+                        <li>**Negosiasi dan Persetujuan:** Proyek harus memprioritaskan komunikasi terbuka dan negosiasi yang adil dengan semua pemilik lahan yang terdampak.</li>
+                        <li>**Perjanjian Tertulis:** Setiap persetujuan harus dituangkan dalam bentuk perjanjian tertulis yang mengikat secara hukum. Pertimbangkan untuk menyertakan klausul kompensasi yang adil sebagai bagian dari perjanjian.</li>
+                        <li>**Kepatuhan Hukum:** Memastikan kepatuhan terhadap semua peraturan dan perizinan lokal adalah langkah esensial untuk menghindari masalah di masa depan dan menjamin keberlanjutan operasional jaringan.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulation-3d" class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Simulasi Jalur Instalasi 3D</h2>
+                <p class="text-md text-gray-500 mt-1">Gunakan mouse untuk memutar dan memperbesar tampilan 3D proyek. Tampilan ini mensimulasikan penempatan 12 tiang listrik di sepanjang jalur proyek.</p>
+            </div>
+            <div class="card p-4">
+                <div id="simulation-container" class="rounded-lg"></div>
+            </div>
+        </section>
+
+        <section id="specifications" class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Spesifikasi Teknis & Material Kunci</h2>
+                <p class="text-md text-gray-500 mt-1">Komponen utama yang menjadi fondasi kekuatan dan keamanan jaringan.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-4" style="color: #003f5c;">Spesifikasi Tiang Baja 7-Meter</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="font-bold text-lg mr-3" style="color:#003f5c;">•</span><div><strong>Jenis Material:</strong> Baja dengan bobot 84.4 kg, dirancang untuk memudahkan mobilisasi di medan sulit.</div></li>
+                        <li class="flex items-start"><span class="font-bold text-lg mr-3" style="color:#003f5c;">•</span><div><strong>Struktur Pipa:</strong> Terdiri dari Pipa A (4m), Pipa B (1.5m), dan Pipa C (1.5m) yang disambungkan.</div></li>
+                        <li class="flex items-start"><span class="font-bold text-lg mr-3" style="color:#003f5c;">•</span><div><strong>Metode Tanam:</strong> Kedalaman tanam standar 1/6 dari tinggi tiang. Namun, diperlukan perkuatan pondasi karena kondisi tanah yang lembek.</div></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-center mb-4" style="color: #ffa600;">Material Pendukung Esensial</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><span class="text-2xl mr-3">🔗</span><div><strong>Klem (Suspension & Strain):</strong> Digunakan untuk menggantung dan menahan tarikan kabel agar tetap aman.</div></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">⚡️</span><div><strong>Isolator:</strong> Komponen krusial yang mencegah kebocoran arus dari kabel ke tiang.</div></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🌩️</span><div><strong>Lightning Arrester:</strong> Melindungi jaringan dari kerusakan akibat sambaran petir.</div></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🌍</span><div><strong>Sistem Grounding:</strong> Mengalirkan arus berlebih ke tanah untuk tujuan keselamatan.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="rab" class="mb-12 card">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Rincian Rencana Anggaran Biaya (RAB)</h2>
+                <p class="text-md text-gray-500 mt-1">Visualisasi rentang estimasi biaya untuk setiap komponen utama proyek.</p>
+            </div>
+            <div class="chart-container">
+                <canvas id="rabChart"></canvas>
+            </div>
+            <p class="text-center text-sm text-gray-500 mt-6">Grafik ini membandingkan rentang estimasi biaya terendah dan tertinggi untuk setiap kategori. Total biaya keseluruhan proyek diperkirakan berada di antara **Rp 38.708.400** hingga **Rp 60.608.400**. Direkomendasikan alokasi dana kontingensi 10-15% untuk mengantisipasi biaya tak terduga.</p>
+        </section>
+
+        <section id="risk-management" class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Manajemen Risiko</h2>
+                <p class="text-md text-gray-500 mt-1">Identifikasi dan mitigasi risiko adalah fondasi keberhasilan proyek.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card">
+                    <h4 class="font-bold text-lg mb-2" style="color: #003f5c;">Risiko Teknis</h4>
+                    <p class="text-gray-600">Ketidakstabilan tiang akibat kondisi lahan. Mitigasinya adalah dengan memperkuat pondasi dan menunjuk tenaga ahli berpengalaman di medan basah.</p>
+                </div>
+                <div class="card">
+                    <h4 class="font-bold text-lg mb-2" style="color: #955196;">Risiko Non-Teknis</h4>
+                    <p class="text-gray-600">Sengketa lahan akibat izin yang tidak jelas. Mitigasinya adalah memprioritaskan perizinan resmi dan perjanjian tertulis sebelum pekerjaan fisik.</p>
+                </div>
+                <div class="card">
+                    <h4 class="font-bold text-lg mb-2" style="color: #ff6e54;">Risiko Finansial</h4>
+                    <p class="text-gray-600">Pembengkakan biaya tak terduga. Mitigasinya adalah mengalokasikan dana kontingensi sebesar **10-15%** dari total RAB proyek.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center pt-8 border-t">
+            <h3 class="text-2xl font-bold text-gray-900">Kesimpulan: Proyek Layak Dilaksanakan</h3>
+            <p class="max-w-3xl mx-auto text-gray-600 mt-2">Dengan penanganan proaktif terhadap tantangan teknis dan non-teknis, proyek ini memiliki kelayakan tinggi. Kunci keberhasilan terletak pada **perizinan lahan yang tuntas**, **implementasi teknis yang tepat**, dan **manajemen anggaran yang cermat**.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Fungsi untuk membungkus label Chart.js
+        function wrapLabel(label, maxLength) {
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            });
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        }
+
+        // Data untuk grafik RAB
+        const rabLabels = [
+            'Tiang Listrik Utama',
+            'Material Pendukung',
+            'Jasa & Tenaga Kerja'
+        ];
+
+        const rabData = {
+            labels: rabLabels.map(label => wrapLabel(label, 16)),
+            datasets: [
+            {
+                label: 'Estimasi Terendah (Rp)',
+                data: [22200000, 5908400, 10600000],
+                backgroundColor: '#444e86',
+                borderColor: '#ffffff',
+                borderWidth: 1
+            },
+            {
+                label: 'Estimasi Tertinggi (Rp)',
+                data: [22200000, 17408400, 21000000],
+                backgroundColor: '#ffa600',
+                borderColor: '#ffffff',
+                borderWidth: 1
+            }
+        ]
+        };
+
+        const rabConfig = {
+            type: 'bar',
+            data: rabData,
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value, index, values) {
+                                return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(value);
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            },
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.x !== null) {
+                                    label += new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(context.parsed.x);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        // Inisialisasi Chart.js
+        const rabChart = new Chart(
+            document.getElementById('rabChart'),
+            rabConfig
+        );
+
+        // --- Simulasi 3D ---
+        let scene, camera, renderer;
+        let isDragging = false, previousMousePosition = { x: 0, y: 0 };
+        const simulationContainer = document.getElementById('simulation-container');
+
+        // Fungsi untuk membuat tiang listrik
+        function createPole(x, y, z) {
+            const baseGeometry = new THREE.CylinderGeometry(0.3, 0.4, 0.5, 32);
+            const baseMaterial = new THREE.MeshPhongMaterial({ color: 0x888888 });
+            const base = new THREE.Mesh(baseGeometry, baseMaterial);
+            base.position.set(x, y - 3.25, z);
+
+            const poleGeometry = new THREE.CylinderGeometry(0.1, 0.2, 7, 32);
+            const poleMaterial = new THREE.MeshPhongMaterial({ color: 0x666666 });
+            const pole = new THREE.Mesh(poleGeometry, poleMaterial);
+            pole.position.set(x, y + 0.25, z);
+
+            const supportGeometry = new THREE.BoxGeometry(0.8, 0.1, 0.1);
+            const supportMaterial = new THREE.MeshPhongMaterial({ color: 0x555555 });
+            const support = new THREE.Mesh(supportGeometry, supportMaterial);
+            support.position.set(x, y + 3, z);
+            support.rotation.z = Math.PI / 2;
+
+            const poleGroup = new THREE.Group();
+            poleGroup.add(base);
+            poleGroup.add(pole);
+            poleGroup.add(support);
+            return poleGroup;
+        }
+
+        // Fungsi untuk membuat kabel
+        function createCable(startPos, endPos) {
+            const points = [];
+            points.push(startPos);
+            points.push(endPos);
+            const cableGeometry = new THREE.BufferGeometry().setFromPoints(points);
+            const cableMaterial = new THREE.LineBasicMaterial({ color: 0xcccccc, linewidth: 2 });
+            const cable = new THREE.Line(cableGeometry, cableMaterial);
+            return cable;
+        }
+
+        // Fungsi inisialisasi simulasi 3D
+        function init() {
+            // Scene, Camera, Renderer
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xf0f4f8);
+            camera = new THREE.PerspectiveCamera(75, simulationContainer.clientWidth / simulationContainer.clientHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(simulationContainer.clientWidth, simulationContainer.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            simulationContainer.appendChild(renderer.domElement);
+
+            // Pencahayaan
+            const ambientLight = new THREE.AmbientLight(0x404040, 2);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(10, 10, 5);
+            scene.add(directionalLight);
+
+            // Ground
+            const groundGeometry = new THREE.PlaneGeometry(500, 500);
+            const groundMaterial = new THREE.MeshPhongMaterial({ color: 0x81c784, side: THREE.DoubleSide });
+            const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+            ground.rotation.x = Math.PI / 2;
+            ground.position.y = -4;
+            scene.add(ground);
+
+            // Pembuatan tiang dan kabel
+            const poleCount = 12;
+            const distance = 30;
+            const poleHeight = 7;
+            const poles = [];
+
+            for (let i = 0; i < poleCount; i++) {
+                const pole = createPole(0, poleHeight, i * -distance);
+                scene.add(pole);
+                poles.push(pole);
+            }
+
+            // Menghubungkan tiang dengan kabel
+            for (let i = 0; i < poles.length - 1; i++) {
+                const startPos = new THREE.Vector3(poles[i].position.x, poles[i].position.y + 3, poles[i].position.z);
+                const endPos = new THREE.Vector3(poles[i + 1].position.x, poles[i + 1].position.y + 3, poles[i + 1].position.z);
+                const cable = createCable(startPos, endPos);
+                scene.add(cable);
+            }
+
+            // Posisi kamera
+            camera.position.set(10, 15, 50);
+            camera.lookAt(0, 0, 0);
+
+            // Event listener untuk kontrol mouse
+            simulationContainer.addEventListener('mousedown', onMouseDown);
+            simulationContainer.addEventListener('mousemove', onMouseMove);
+            simulationContainer.addEventListener('mouseup', onMouseUp);
+            simulationContainer.addEventListener('wheel', onMouseWheel);
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        // Fungsi render loop
+        function animate() {
+            requestAnimationFrame(animate);
+            renderer.render(scene, camera);
+        }
+
+        // Fungsi kontrol kamera
+        function onMouseDown(event) {
+            isDragging = true;
+            previousMousePosition.x = event.clientX;
+            previousMousePosition.y = event.clientY;
+        }
+
+        function onMouseMove(event) {
+            if (!isDragging) return;
+            const deltaX = event.clientX - previousMousePosition.x;
+            const deltaY = event.clientY - previousMousePosition.y;
+
+            const rotationSpeed = 0.005;
+            const rotationQuaternion = new THREE.Quaternion().setFromEuler(
+                new THREE.Euler(-deltaY * rotationSpeed, -deltaX * rotationSpeed, 0, 'XYZ')
+            );
+            camera.position.applyQuaternion(rotationQuaternion);
+            camera.up.applyQuaternion(rotationQuaternion);
+            camera.lookAt(0, 0, 0);
+
+            previousMousePosition.x = event.clientX;
+            previousMousePosition.y = event.clientY;
+        }
+
+        function onMouseUp() {
+            isDragging = false;
+        }
+
+        function onMouseWheel(event) {
+            const zoomSpeed = 0.1;
+            const direction = new THREE.Vector3();
+            camera.getWorldDirection(direction);
+            camera.position.addScaledVector(direction, -event.deltaY * zoomSpeed);
+            camera.lookAt(0, 0, 0);
+        }
+
+        // Fungsi untuk menyesuaikan ukuran canvas saat jendela diubah
+        function onWindowResize() {
+            camera.aspect = simulationContainer.clientWidth / simulationContainer.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(simulationContainer.clientWidth, simulationContainer.clientHeight);
+        }
+        
+        // Memulai simulasi 3D setelah halaman dimuat
+        window.onload = function () {
+            init();
+            animate();
+        };
+
+    </script>
+</body>
+</html>
